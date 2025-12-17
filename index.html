@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#7BA08A">
+  <title>Die Welt entdecken – Kidsneed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --s-1:8px;--s-2:16px;--s-3:24px;--s-4:32px;
+      --radius-sm:12px;--radius-md:16px;--radius-lg:24px;--radius-xl:28px;
+      --shadow-soft:0 2px 10px rgba(45,42,38,.10);--shadow-subtle:0 1px 3px rgba(45,42,38,.06);
+      --bg-canvas:#F5F0E8;--bg-card:#FFFFFF;--bg-muted:#EDE8DC;
+      --ink-primary:#2D2A26;--ink-secondary:#6B665C;--ink-light:#9C9588;
+      --accent:#7BA08A;--accent-light:rgba(123,160,138,.12);--accent-dark:#5A8068;
+      --color-success:#7BA08A;--color-success-bg:rgba(123,160,138,.15);
+      --color-error:#C4726C;--color-error-bg:rgba(196,114,108,.15);
+      --color-warn:#D4A574;--color-warn-bg:rgba(212,165,116,.15);
+      --text-2xl:24px;--text-xl:20px;--text-lg:18px;--text-md:16px;--text-sm:14px;--text-xs:12px;
+      --motion-fast:150ms;--ease-out:cubic-bezier(0.33,1,0.68,1);
+      --app-max-w:560px;--font:'Nunito',system-ui,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg-canvas);color:var(--ink-primary);font-family:var(--font);font-weight:600;font-size:var(--text-md);line-height:1.5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    *:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:var(--radius-sm)}
+    @media(prefers-reduced-motion:reduce){*{transition-duration:0.01ms!important;animation-duration:0.01ms!important}}
+    .app-frame{width:100%;height:100%;background:var(--bg-card);display:flex;flex-direction:column;overflow:hidden;position:relative}
+    @media(min-width:520px){body{padding:var(--s-3)}.app-frame{max-width:var(--app-max-w);height:94dvh;max-height:920px;border:3px solid var(--ink-primary);border-radius:var(--radius-lg);box-shadow:var(--shadow-subtle)}}
+    header{height:72px;padding:0 var(--s-3);display:flex;align-items:center;justify-content:space-between;gap:var(--s-2);border-bottom:3px solid var(--ink-primary);background:var(--bg-card);flex:0 0 auto}
+    .brand{display:flex;flex-direction:column;gap:2px}.brand-title{font-size:var(--text-xl);font-weight:900;letter-spacing:-0.02em;line-height:1.1}.brand-subtitle{font-size:var(--text-xs);font-weight:900;text-transform:uppercase;letter-spacing:.10em;color:var(--ink-secondary)}
+    .header-stats{display:flex;gap:var(--s-1);align-items:center}
+    .pill{min-height:48px;padding:10px 12px;border-radius:var(--radius-sm);border:2px solid var(--ink-primary);background:var(--bg-muted);display:flex;align-items:center;gap:6px;cursor:pointer;transition:transform var(--motion-fast) var(--ease-out)}.pill:hover{box-shadow:var(--shadow-soft);transform:translateY(-1px)}.pill:active{transform:scale(0.98)}.pill .icon{font-size:16px}.pill .val{font-weight:900;font-size:var(--text-sm);font-variant-numeric:tabular-nums}
+    .viewport{flex:1;overflow-y:auto;padding:var(--s-3);background:radial-gradient(1200px 340px at 50% 0%,rgba(123,160,138,.08),transparent 60%),var(--bg-card);overscroll-behavior:contain}
+    .card{border:3px solid var(--ink-primary);border-radius:var(--radius-lg);background:var(--bg-card);box-shadow:var(--shadow-subtle);margin-bottom:var(--s-3)}.card-section{padding:var(--s-3)}.card-section+.card-section{border-top:3px solid var(--ink-primary)}
+    .section-label{font-size:var(--text-xs);font-weight:900;text-transform:uppercase;letter-spacing:.10em;color:var(--ink-secondary);margin-bottom:var(--s-2)}
+    .controls-row{display:flex;gap:var(--s-2);flex-wrap:wrap}.control-group{flex:1;min-width:120px}.control-group label{display:block;font-size:var(--text-xs);font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-secondary);margin-bottom:var(--s-1)}
+    select{width:100%;min-height:48px;padding:12px 14px;border-radius:var(--radius-sm);border:2px solid var(--ink-primary);background:var(--bg-muted);font-family:var(--font);font-weight:900;font-size:var(--text-sm);color:var(--ink-primary);cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232D2A26' d='M6 8L2 4h8z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+    .grade-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-1)}.grade-btn{min-height:52px;border-radius:var(--radius-sm);border:2px solid var(--ink-primary);background:var(--bg-muted);font-family:var(--font);font-weight:900;font-size:var(--text-lg);color:var(--ink-primary);cursor:pointer;transition:transform var(--motion-fast) var(--ease-out)}.grade-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-soft)}.grade-btn:active{transform:scale(0.98)}.grade-btn.selected{background:var(--accent);color:white;border-color:var(--accent-dark)}
+    .task-area{background:var(--bg-muted);border:3px solid var(--ink-primary);border-radius:var(--radius-md);padding:var(--s-3);min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s-2)}.task-label{font-size:var(--text-xs);font-weight:900;text-transform:uppercase;letter-spacing:.10em;color:var(--accent)}.task-text{font-size:clamp(1rem,4vw,1.25rem);font-weight:800;text-align:center;line-height:1.5;color:var(--ink-primary);white-space:pre-wrap}
+    .visual-demo{display:flex;gap:var(--s-2);align-items:center;justify-content:center;flex-wrap:wrap;margin:var(--s-2) 0}
+    .emoji-big{font-size:56px;line-height:1}.emoji-row{display:flex;gap:var(--s-1);font-size:32px}
+    .info-card{background:var(--bg-card);border:2px solid var(--ink-primary);border-radius:var(--radius-sm);padding:var(--s-2);text-align:center;max-width:200px}.info-emoji{font-size:48px}.info-label{font-weight:900;font-size:var(--text-sm);margin-top:var(--s-1);color:var(--ink-secondary)}
+    .fact-box{background:var(--accent-light);border:2px solid var(--accent);border-radius:var(--radius-sm);padding:var(--s-2);font-size:var(--text-sm);font-weight:800;text-align:center;max-width:280px}
+    .answers{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s-2);margin-top:var(--s-3)}.answers.single-col{grid-template-columns:1fr}
+    .answer-btn{padding:var(--s-2) var(--s-3);border:3px solid var(--ink-primary);border-radius:var(--radius-md);background:var(--bg-card);font-family:var(--font);font-size:var(--text-md);font-weight:900;color:var(--ink-primary);cursor:pointer;transition:transform var(--motion-fast) var(--ease-out);min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center}.answer-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft);background:var(--accent-light)}.answer-btn:active{transform:scale(0.98)}.answer-btn.correct{background:var(--color-success);border-color:var(--color-success);color:white}.answer-btn.incorrect{background:var(--color-error);border-color:var(--color-error);color:white}.answer-btn:disabled{cursor:not-allowed;opacity:.7}
+    .feedback{margin-top:var(--s-3);padding:var(--s-2);border-radius:var(--radius-sm);border:2px solid var(--ink-primary);background:var(--bg-muted);font-weight:800;font-size:var(--text-sm);color:var(--ink-secondary);display:flex;align-items:flex-start;gap:10px}.feedback .ficon{font-size:18px;flex-shrink:0}.feedback.success{background:var(--color-success-bg);border-color:var(--color-success);color:#2D5A3A}.feedback.error{background:var(--color-error-bg);border-color:var(--color-error);color:#6B3A32}
+    .history-dots{display:flex;gap:6px;margin-top:var(--s-2);justify-content:center;flex-wrap:wrap}.dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink-primary);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}.dot.correct{background:var(--color-success-bg);border-color:var(--color-success);color:var(--color-success)}.dot.incorrect{background:var(--color-error-bg);border-color:var(--color-error);color:var(--color-error)}
+    .btn{min-height:52px;padding:14px 18px;border-radius:var(--radius-sm);border:2px solid var(--ink-primary);background:var(--bg-card);color:var(--ink-secondary);font-family:var(--font);font-weight:900;font-size:var(--text-md);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform var(--motion-fast) var(--ease-out);text-decoration:none}.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-soft)}.btn:active{transform:translateY(1px)}.btn.primary{background:var(--accent);color:white;border-color:var(--accent-dark)}.btn.primary:hover{filter:brightness(1.05)}.btn:disabled{opacity:.4;cursor:not-allowed}
+    .actions{display:flex;gap:var(--s-2);margin-top:var(--s-3)}.actions .btn{flex:1}
+    footer{flex:0 0 auto;padding:var(--s-2) var(--s-3);padding-bottom:max(var(--s-2),env(safe-area-inset-bottom));background:var(--bg-card);border-top:3px solid var(--ink-primary);display:flex;gap:var(--s-2)}footer .btn{flex:1}
+    .overlay{position:absolute;inset:0;background:rgba(0,0,0,.26);display:none;align-items:flex-end;justify-content:center;padding:var(--s-3);z-index:100}.overlay.open{display:flex}
+    .sheet{width:100%;max-width:560px;max-height:85vh;overflow-y:auto;border:3px solid var(--ink-primary);border-radius:var(--radius-xl);background:var(--bg-card);box-shadow:var(--shadow-soft);padding:var(--s-3);animation:slideUp var(--motion-fast) var(--ease-out)}.sheet h2{margin:0 0 var(--s-1);font-size:var(--text-xl);font-weight:900;text-align:center}.sheet>p{margin:0 0 var(--s-3);color:var(--ink-secondary);font-weight:800;font-size:var(--text-sm);text-align:center}.sheet-actions{display:flex;gap:var(--s-2);margin-top:var(--s-3)}.sheet-actions .btn{flex:1}
+    .settings-group{background:var(--bg-muted);border:2px solid var(--ink-primary);border-radius:var(--radius-md);overflow:hidden}.setting-row{display:flex;justify-content:space-between;align-items:center;padding:var(--s-2);min-height:56px}.setting-row+.setting-row{border-top:2px solid var(--ink-primary)}.setting-label{font-weight:900;font-size:var(--text-sm);color:var(--ink-primary)}
+    .toggle{width:52px;height:32px;background:var(--bg-canvas);border:2px solid var(--ink-primary);border-radius:16px;position:relative;cursor:pointer}.toggle::after{content:'';position:absolute;width:24px;height:24px;background:var(--bg-card);border:2px solid var(--ink-primary);border-radius:12px;top:2px;left:2px;transition:left var(--motion-fast)}.toggle.on{background:var(--color-success);border-color:var(--color-success)}.toggle.on::after{left:22px;border-color:var(--color-success)}
+    .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s-2);margin-bottom:var(--s-3)}.stat-card{background:var(--bg-muted);border:2px solid var(--ink-primary);border-radius:var(--radius-md);padding:var(--s-2);text-align:center}.stat-card-value{font-size:var(--text-2xl);font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}.stat-card-label{font-size:var(--text-xs);font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-secondary);margin-top:4px}
+    .explain-box{background:var(--bg-muted);border:2px solid var(--ink-primary);border-radius:var(--radius-md);padding:var(--s-3)}.explain-title{font-weight:900;font-size:var(--text-sm);color:var(--accent);margin-bottom:var(--s-2)}.explain-result{background:var(--accent);color:white;padding:var(--s-2);border-radius:var(--radius-md);text-align:center;font-weight:900;font-size:var(--text-lg);margin-top:var(--s-2)}
+    .db-stats{margin-top:var(--s-2);padding:var(--s-2);background:var(--bg-muted);border-radius:var(--radius-sm);font-size:var(--text-xs)}.db-stats h4{margin:0 0 var(--s-1);color:var(--accent);font-size:var(--text-sm)}.db-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 12px}.db-total{margin-top:var(--s-1);font-weight:900;color:var(--accent);border-top:1px solid var(--ink-light);padding-top:var(--s-1)}
+    @keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:400px){header{padding:0 var(--s-2)}.viewport{padding:var(--s-2)}footer{padding:var(--s-2)}.brand-title{font-size:var(--text-lg)}.pill{padding:8px 10px;min-height:44px}.grade-btn{min-height:48px;font-size:var(--text-md)}.answer-btn{font-size:var(--text-sm);min-height:52px}.btn{min-height:48px;font-size:var(--text-sm)}}
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <header>
+      <div class="brand">
+        <div class="brand-title">🌍 Die Welt</div>
+        <div class="brand-subtitle">Kidsneed Sachkunde</div>
+      </div>
+      <div class="header-stats">
+        <div class="pill" id="stats-pill" role="button" tabindex="0"><span class="icon">✓</span><span class="val" id="score">0</span>/<span class="val" id="total">0</span></div>
+        <div class="pill"><span class="icon">🔥</span><span class="val" id="streak">0</span></div>
+      </div>
+    </header>
+    <main class="viewport">
+      <div class="card">
+        <section class="card-section">
+          <div class="section-label">Themenbereich</div>
+          <div class="controls-row">
+            <div class="control-group">
+              <label>Thema</label>
+              <select id="task-type">
+                <option value="random">🎲 Zufällig</option>
+                <optgroup label="🌿 Natur & Tiere">
+                  <option value="animals">Tiere erkennen</option>
+                  <option value="animalHabitats">Lebensräume</option>
+                  <option value="animalFood">Nahrung</option>
+                  <option value="animalBabies">Tierkinder</option>
+                  <option value="plants">Pflanzen</option>
+                  <option value="trees">Bäume</option>
+                  <option value="seasons">Jahreszeiten</option>
+                  <option value="weather">Wetter</option>
+                </optgroup>
+                <optgroup label="🧬 Körper & Gesundheit">
+                  <option value="bodyParts">Körperteile</option>
+                  <option value="senses">Sinne</option>
+                  <option value="organs">Organe</option>
+                  <option value="nutrition">Ernährung</option>
+                  <option value="hygiene">Hygiene</option>
+                </optgroup>
+                <optgroup label="🌍 Geografie">
+                  <option value="continents">Kontinente</option>
+                  <option value="countries">Länder</option>
+                  <option value="capitals">Hauptstädte</option>
+                  <option value="landmarks">Sehenswürdigkeiten</option>
+                  <option value="rivers">Flüsse</option>
+                  <option value="mountains">Berge</option>
+                </optgroup>
+                <optgroup label="🔬 Wissenschaft">
+                  <option value="materials">Materialien</option>
+                  <option value="statesOfMatter">Aggregatzustände</option>
+                  <option value="energy">Energie</option>
+                  <option value="planets">Planeten</option>
+                  <option value="inventions">Erfindungen</option>
+                </optgroup>
+                <optgroup label="👥 Gesellschaft">
+                  <option value="professions">Berufe</option>
+                  <option value="traffic">Verkehr</option>
+                  <option value="timeUnits">Zeit</option>
+                  <option value="money">Geld</option>
+                  <option value="recycling">Umweltschutz</option>
+                </optgroup>
+                <optgroup label="📅 Zeit & Geschichte">
+                  <option value="months">Monate</option>
+                  <option value="weekdays">Wochentage</option>
+                  <option value="holidays">Feiertage</option>
+                  <option value="history">Geschichte</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="control-group">
+              <label>Klassenstufe</label>
+              <div class="grade-grid" id="grades">
+                <button class="grade-btn selected" data-g="1" type="button">1</button>
+                <button class="grade-btn" data-g="2" type="button">2</button>
+                <button class="grade-btn" data-g="3" type="button">3</button>
+                <button class="grade-btn" data-g="4" type="button">4</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="card-section">
+          <div class="task-area" id="task-area">
+            <div class="task-label" id="task-focus">Starte eine Aufgabe</div>
+            <div class="task-text" id="task-question">Wähle ein Thema und klicke auf "Neue Aufgabe"</div>
+            <div id="task-visual"></div>
+          </div>
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback"><span class="ficon">🌍</span><span>Entdecke die Welt!</span></div>
+          <div class="history-dots" id="history-dots"></div>
+        </section>
+        <section class="card-section">
+          <div class="actions">
+            <button class="btn" id="help-btn" disabled type="button">💡 Wissen</button>
+            <button class="btn primary" id="start-btn" type="button">Neue Aufgabe</button>
+          </div>
+        </section>
+      </div>
+      <div class="db-stats" id="db-stats"></div>
+    </main>
+    <footer>
+      <a class="btn" href="https://humaneed.github.io/kidsneed/">← Hub</a>
+      <button class="btn" id="settings-btn" type="button">⚙️</button>
+      <button class="btn" id="stats-btn" type="button">📊</button>
+    </footer>
+    <div class="overlay" id="modal-help"><div class="sheet"><h2>💡 Weltwissen</h2><div id="help-content"></div><div class="sheet-actions"><button class="btn primary" id="ok-help" type="button">Verstanden</button></div></div></div>
+    <div class="overlay" id="modal-settings"><div class="sheet"><h2>⚙️ Einstellungen</h2><p>Passe dein Übungserlebnis an.</p><div class="settings-group"><div class="setting-row"><span class="setting-label">Töne</span><div class="toggle on" id="toggle-sound" role="switch"></div></div><div class="setting-row"><span class="setting-label">Tastaturkürzel</span><div class="toggle on" id="toggle-keyboard" role="switch"></div></div></div><div class="sheet-actions"><button class="btn" id="reset-stats" type="button">🗑️ Reset</button><button class="btn primary" id="ok-settings" type="button">Fertig</button></div></div></div>
+    <div class="overlay" id="modal-stats"><div class="sheet"><h2>📊 Statistiken</h2><div id="stats-content"></div><div class="sheet-actions"><button class="btn primary" id="ok-stats" type="button">Schließen</button></div></div></div>
+  </div>
+<script>
+(function(){'use strict';
+const $=id=>document.getElementById(id);
+const Utils={
+  rnd:(a,b)=>Math.floor(Math.random()*(b-a+1))+a,
+  pick:a=>a[Math.floor(Math.random()*a.length)],
+  pickN:(a,n)=>Utils.shuffle(a).slice(0,n),
+  shuffle:a=>a.slice().sort(()=>Math.random()-.5)
+};
+
+const state={grade:1,score:0,total:0,streak:0,maxStreak:0,currentTask:null,answered:false,history:[],settings:{sound:true,keyboard:true}};
+
+const audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+const playBeep=(f,d,t='sine')=>{if(!state.settings.sound)return;if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.3,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.01,audioCtx.currentTime+d);o.start();o.stop(audioCtx.currentTime+d)};
+const playCorrect=()=>{playBeep(523,.12);setTimeout(()=>playBeep(659,.15),100)};
+const playIncorrect=()=>playBeep(294,.2,'triangle');
+
+const saveState=()=>{try{localStorage.setItem('kidsneed_welt',JSON.stringify({score:state.score,total:state.total,streak:state.streak,maxStreak:state.maxStreak,history:state.history.slice(-30),settings:state.settings,grade:state.grade}))}catch{}};
+const loadState=()=>{try{const s=JSON.parse(localStorage.getItem('kidsneed_welt'));if(s){Object.assign(state,{score:s.score||0,total:s.total||0,streak:s.streak||0,maxStreak:s.maxStreak||0,history:s.history||[],grade:s.grade||1});state.settings={...state.settings,...s.settings};document.querySelectorAll('.grade-btn').forEach(b=>b.classList.toggle('selected',+b.dataset.g===state.grade));$('toggle-sound').classList.toggle('on',state.settings.sound);$('toggle-keyboard').classList.toggle('on',state.settings.keyboard)}}catch{}};
+
+// TIERE
+const ANIMALS = {
+  farm: [
+    {name:'Kuh',emoji:'🐄',food:'Gras',baby:'Kalb',habitat:'Bauernhof',group:'Säugetier',fact:'Gibt uns Milch'},
+    {name:'Schwein',emoji:'🐷',food:'Allesfresser',baby:'Ferkel',habitat:'Bauernhof',group:'Säugetier',fact:'Sehr schlau'},
+    {name:'Huhn',emoji:'🐔',food:'Körner',baby:'Küken',habitat:'Bauernhof',group:'Vogel',fact:'Legt Eier'},
+    {name:'Pferd',emoji:'🐴',food:'Heu',baby:'Fohlen',habitat:'Bauernhof',group:'Säugetier',fact:'Kann schnell laufen'},
+    {name:'Schaf',emoji:'🐑',food:'Gras',baby:'Lamm',habitat:'Bauernhof',group:'Säugetier',fact:'Gibt uns Wolle'},
+    {name:'Ziege',emoji:'🐐',food:'Gras',baby:'Zicklein',habitat:'Bauernhof',group:'Säugetier',fact:'Klettert gern'},
+    {name:'Ente',emoji:'🦆',food:'Insekten',baby:'Entchen',habitat:'Bauernhof',group:'Vogel',fact:'Schwimmt auf dem Teich'},
+    {name:'Gans',emoji:'🦢',food:'Gras',baby:'Gössel',habitat:'Bauernhof',group:'Vogel',fact:'Kann laut schnattern'}
+  ],
+  wild: [
+    {name:'Löwe',emoji:'🦁',food:'Fleisch',baby:'Welpe',habitat:'Savanne',group:'Säugetier',fact:'König der Tiere'},
+    {name:'Elefant',emoji:'🐘',food:'Pflanzen',baby:'Kalb',habitat:'Savanne',group:'Säugetier',fact:'Größtes Landtier'},
+    {name:'Giraffe',emoji:'🦒',food:'Blätter',baby:'Kalb',habitat:'Savanne',group:'Säugetier',fact:'Längster Hals'},
+    {name:'Zebra',emoji:'🦓',food:'Gras',baby:'Fohlen',habitat:'Savanne',group:'Säugetier',fact:'Jedes Streifenmuster ist einzigartig'},
+    {name:'Affe',emoji:'🐒',food:'Früchte',baby:'Junges',habitat:'Regenwald',group:'Säugetier',fact:'Sehr geschickt'},
+    {name:'Tiger',emoji:'🐅',food:'Fleisch',baby:'Welpe',habitat:'Dschungel',group:'Säugetier',fact:'Größte Raubkatze'},
+    {name:'Bär',emoji:'🐻',food:'Allesfresser',baby:'Junges',habitat:'Wald',group:'Säugetier',fact:'Hält Winterschlaf'},
+    {name:'Wolf',emoji:'🐺',food:'Fleisch',baby:'Welpe',habitat:'Wald',group:'Säugetier',fact:'Lebt im Rudel'},
+    {name:'Fuchs',emoji:'🦊',food:'Allesfresser',baby:'Welpe',habitat:'Wald',group:'Säugetier',fact:'Sehr schlau'},
+    {name:'Hirsch',emoji:'🦌',food:'Pflanzen',baby:'Kalb',habitat:'Wald',group:'Säugetier',fact:'Hat ein Geweih'},
+    {name:'Eichhörnchen',emoji:'🐿️',food:'Nüsse',baby:'Junges',habitat:'Wald',group:'Säugetier',fact:'Sammelt Vorräte'},
+    {name:'Igel',emoji:'🦔',food:'Insekten',baby:'Junges',habitat:'Garten',group:'Säugetier',fact:'Hat Stacheln'}
+  ],
+  water: [
+    {name:'Fisch',emoji:'🐟',food:'Algen',baby:'Jungfisch',habitat:'Wasser',group:'Fisch',fact:'Atmet durch Kiemen'},
+    {name:'Wal',emoji:'🐋',food:'Krill',baby:'Kalb',habitat:'Meer',group:'Säugetier',fact:'Größtes Tier der Welt'},
+    {name:'Delfin',emoji:'🐬',food:'Fisch',baby:'Kalb',habitat:'Meer',group:'Säugetier',fact:'Sehr intelligent'},
+    {name:'Hai',emoji:'🦈',food:'Fisch',baby:'Junges',habitat:'Meer',group:'Fisch',fact:'Hat viele Zähne'},
+    {name:'Krake',emoji:'🐙',food:'Krebse',baby:'Junges',habitat:'Meer',group:'Weichtier',fact:'Hat 8 Arme'},
+    {name:'Schildkröte',emoji:'🐢',food:'Pflanzen',baby:'Junges',habitat:'Meer',group:'Reptil',fact:'Wird sehr alt'},
+    {name:'Frosch',emoji:'🐸',food:'Insekten',baby:'Kaulquappe',habitat:'Teich',group:'Amphibie',fact:'War mal eine Kaulquappe'}
+  ],
+  insects: [
+    {name:'Biene',emoji:'🐝',food:'Nektar',baby:'Larve',habitat:'Bienenstock',group:'Insekt',fact:'Macht Honig'},
+    {name:'Schmetterling',emoji:'🦋',food:'Nektar',baby:'Raupe',habitat:'Wiese',group:'Insekt',fact:'War mal eine Raupe'},
+    {name:'Marienkäfer',emoji:'🐞',food:'Blattläuse',baby:'Larve',habitat:'Garten',group:'Insekt',fact:'Bringt Glück'},
+    {name:'Ameise',emoji:'🐜',food:'Allesfresser',baby:'Larve',habitat:'Ameisenhaufen',group:'Insekt',fact:'Sehr stark'},
+    {name:'Spinne',emoji:'🕷️',food:'Insekten',baby:'Junges',habitat:'überall',group:'Spinnentier',fact:'Baut Netze'}
+  ],
+  birds: [
+    {name:'Adler',emoji:'🦅',food:'Fleisch',baby:'Küken',habitat:'Berge',group:'Vogel',fact:'Scharfe Augen'},
+    {name:'Eule',emoji:'🦉',food:'Mäuse',baby:'Küken',habitat:'Wald',group:'Vogel',fact:'Nachtaktiv'},
+    {name:'Papagei',emoji:'🦜',food:'Früchte',baby:'Küken',habitat:'Regenwald',group:'Vogel',fact:'Kann sprechen'},
+    {name:'Pinguin',emoji:'🐧',food:'Fisch',baby:'Küken',habitat:'Antarktis',group:'Vogel',fact:'Kann nicht fliegen'},
+    {name:'Flamingo',emoji:'🦩',food:'Krebse',baby:'Küken',habitat:'See',group:'Vogel',fact:'Rosa durch Nahrung'},
+    {name:'Spatz',emoji:'🐦',food:'Körner',baby:'Küken',habitat:'Stadt',group:'Vogel',fact:'Häufigster Vogel'}
+  ]
+};
+
+const ALL_ANIMALS = [...ANIMALS.farm,...ANIMALS.wild,...ANIMALS.water,...ANIMALS.insects,...ANIMALS.birds];
+
+// PFLANZEN
+const PLANTS = {
+  trees: [
+    {name:'Eiche',emoji:'🌳',type:'Laubbaum',fruit:'Eicheln',fact:'Wird sehr alt'},
+    {name:'Buche',emoji:'🌳',type:'Laubbaum',fruit:'Bucheckern',fact:'Glatte Rinde'},
+    {name:'Birke',emoji:'🌳',type:'Laubbaum',fruit:'Samen',fact:'Weiße Rinde'},
+    {name:'Ahorn',emoji:'🍁',type:'Laubbaum',fruit:'Propeller-Samen',fact:'Bunte Blätter im Herbst'},
+    {name:'Kastanie',emoji:'🌰',type:'Laubbaum',fruit:'Kastanien',fact:'Stachelige Früchte'},
+    {name:'Tanne',emoji:'🌲',type:'Nadelbaum',fruit:'Zapfen',fact:'Immergrün'},
+    {name:'Fichte',emoji:'🌲',type:'Nadelbaum',fruit:'Zapfen',fact:'Weihnachtsbaum'},
+    {name:'Kiefer',emoji:'🌲',type:'Nadelbaum',fruit:'Zapfen',fact:'Lange Nadeln'}
+  ],
+  flowers: [
+    {name:'Rose',emoji:'🌹',color:'Rot',season:'Sommer',fact:'Symbol der Liebe'},
+    {name:'Tulpe',emoji:'🌷',color:'Bunt',season:'Frühling',fact:'Kommt aus Holland'},
+    {name:'Sonnenblume',emoji:'🌻',color:'Gelb',season:'Sommer',fact:'Dreht sich zur Sonne'},
+    {name:'Gänseblümchen',emoji:'🌼',color:'Weiß',season:'Frühling',fact:'Wächst auf Wiesen'},
+    {name:'Löwenzahn',emoji:'🌼',color:'Gelb',season:'Frühling',fact:'Pusteblume'}
+  ],
+  vegetables: [
+    {name:'Karotte',emoji:'🥕',part:'Wurzel',color:'Orange'},
+    {name:'Tomate',emoji:'🍅',part:'Frucht',color:'Rot'},
+    {name:'Gurke',emoji:'🥒',part:'Frucht',color:'Grün'},
+    {name:'Salat',emoji:'🥬',part:'Blätter',color:'Grün'},
+    {name:'Kartoffel',emoji:'🥔',part:'Knolle',color:'Braun'},
+    {name:'Paprika',emoji:'🫑',part:'Frucht',color:'Bunt'},
+    {name:'Brokkoli',emoji:'🥦',part:'Blüte',color:'Grün'}
+  ],
+  fruits: [
+    {name:'Apfel',emoji:'🍎',tree:true,season:'Herbst'},
+    {name:'Birne',emoji:'🍐',tree:true,season:'Herbst'},
+    {name:'Banane',emoji:'🍌',tree:false,season:'Immer'},
+    {name:'Orange',emoji:'🍊',tree:true,season:'Winter'},
+    {name:'Erdbeere',emoji:'🍓',tree:false,season:'Sommer'},
+    {name:'Kirsche',emoji:'🍒',tree:true,season:'Sommer'},
+    {name:'Weintraube',emoji:'🍇',tree:false,season:'Herbst'},
+    {name:'Wassermelone',emoji:'🍉',tree:false,season:'Sommer'}
+  ]
+};
+
+// JAHRESZEITEN & WETTER
+const SEASONS = [
+  {name:'Frühling',emoji:'🌸',months:['März','April','Mai'],weather:'mild',nature:'Blumen blühen',animals:'Tiere bekommen Junge'},
+  {name:'Sommer',emoji:'☀️',months:['Juni','Juli','August'],weather:'warm',nature:'Alles grün',animals:'Viele Insekten'},
+  {name:'Herbst',emoji:'🍂',months:['September','Oktober','November'],weather:'kühl',nature:'Blätter fallen',animals:'Tiere sammeln Vorräte'},
+  {name:'Winter',emoji:'❄️',months:['Dezember','Januar','Februar'],weather:'kalt',nature:'Schnee',animals:'Manche halten Winterschlaf'}
+];
+
+const WEATHER = [
+  {name:'Sonnig',emoji:'☀️',desc:'Die Sonne scheint',temp:'warm'},
+  {name:'Bewölkt',emoji:'☁️',desc:'Wolken am Himmel',temp:'mild'},
+  {name:'Regnerisch',emoji:'🌧️',desc:'Es regnet',temp:'kühl'},
+  {name:'Gewitter',emoji:'⛈️',desc:'Blitz und Donner',temp:'schwül'},
+  {name:'Schnee',emoji:'🌨️',desc:'Es schneit',temp:'kalt'},
+  {name:'Nebel',emoji:'🌫️',desc:'Man sieht wenig',temp:'kühl'},
+  {name:'Wind',emoji:'💨',desc:'Es ist windig',temp:'variabel'},
+  {name:'Regenbogen',emoji:'🌈',desc:'Nach dem Regen',temp:'mild'}
+];
+
+const MONTHS = [
+  {name:'Januar',emoji:'❄️',season:'Winter',days:31,holiday:'Neujahr'},
+  {name:'Februar',emoji:'💝',season:'Winter',days:28,holiday:'Karneval'},
+  {name:'März',emoji:'🌸',season:'Frühling',days:31,holiday:'Frühlingsanfang'},
+  {name:'April',emoji:'🌧️',season:'Frühling',days:30,holiday:'Ostern'},
+  {name:'Mai',emoji:'🌷',season:'Frühling',days:31,holiday:'Muttertag'},
+  {name:'Juni',emoji:'☀️',season:'Sommer',days:30,holiday:'Sommeranfang'},
+  {name:'Juli',emoji:'🏖️',season:'Sommer',days:31,holiday:'Sommerferien'},
+  {name:'August',emoji:'🌻',season:'Sommer',days:31,holiday:'Sommerferien'},
+  {name:'September',emoji:'🍎',season:'Herbst',days:30,holiday:'Schulanfang'},
+  {name:'Oktober',emoji:'🎃',season:'Herbst',days:31,holiday:'Halloween'},
+  {name:'November',emoji:'🍂',season:'Herbst',days:30,holiday:'Sankt Martin'},
+  {name:'Dezember',emoji:'🎄',season:'Winter',days:31,holiday:'Weihnachten'}
+];
+
+const WEEKDAYS = [
+  {name:'Montag',emoji:'📅',position:1,type:'Wochentag'},
+  {name:'Dienstag',emoji:'📅',position:2,type:'Wochentag'},
+  {name:'Mittwoch',emoji:'📅',position:3,type:'Wochentag'},
+  {name:'Donnerstag',emoji:'📅',position:4,type:'Wochentag'},
+  {name:'Freitag',emoji:'📅',position:5,type:'Wochentag'},
+  {name:'Samstag',emoji:'🎉',position:6,type:'Wochenende'},
+  {name:'Sonntag',emoji:'😴',position:7,type:'Wochenende'}
+];
+
+// KÖRPER
+const BODY_PARTS = [
+  {name:'Kopf',emoji:'🗣️',fn:'Denken',location:'oben'},
+  {name:'Auge',emoji:'👁️',fn:'Sehen',location:'Kopf'},
+  {name:'Ohr',emoji:'👂',fn:'Hören',location:'Kopf'},
+  {name:'Nase',emoji:'👃',fn:'Riechen',location:'Kopf'},
+  {name:'Mund',emoji:'👄',fn:'Essen, Sprechen',location:'Kopf'},
+  {name:'Hand',emoji:'✋',fn:'Greifen',location:'Arm'},
+  {name:'Fuß',emoji:'🦶',fn:'Laufen',location:'Bein'},
+  {name:'Herz',emoji:'❤️',fn:'Blut pumpen',location:'Brust'},
+  {name:'Lunge',emoji:'🫁',fn:'Atmen',location:'Brust'},
+  {name:'Magen',emoji:'🫃',fn:'Verdauen',location:'Bauch'},
+  {name:'Gehirn',emoji:'🧠',fn:'Denken',location:'Kopf'},
+  {name:'Knochen',emoji:'🦴',fn:'Stützen',location:'überall'}
+];
+
+const SENSES = [
+  {name:'Sehen',emoji:'👁️',organ:'Augen',perceives:'Licht, Farben, Formen'},
+  {name:'Hören',emoji:'👂',organ:'Ohren',perceives:'Geräusche, Musik'},
+  {name:'Riechen',emoji:'👃',organ:'Nase',perceives:'Gerüche, Düfte'},
+  {name:'Schmecken',emoji:'👅',organ:'Zunge',perceives:'süß, sauer, salzig, bitter'},
+  {name:'Fühlen',emoji:'✋',organ:'Haut',perceives:'warm, kalt, weich, hart'}
+];
+
+const NUTRITION = {
+  groups: [
+    {name:'Obst & Gemüse',emoji:'🥗',benefit:'Vitamine',examples:['Apfel','Karotte','Brokkoli']},
+    {name:'Getreide',emoji:'🍞',benefit:'Energie',examples:['Brot','Nudeln','Reis']},
+    {name:'Milchprodukte',emoji:'🥛',benefit:'Kalzium für Knochen',examples:['Milch','Käse','Joghurt']},
+    {name:'Fleisch & Fisch',emoji:'🍖',benefit:'Eiweiß für Muskeln',examples:['Hähnchen','Lachs','Ei']},
+    {name:'Getränke',emoji:'💧',benefit:'Flüssigkeit',examples:['Wasser','Tee','Saft']}
+  ]
+};
+
+// GEOGRAFIE
+const CONTINENTS = [
+  {name:'Europa',emoji:'🇪🇺',animals:['Hirsch','Fuchs'],landmarks:'Eiffelturm',fact:'Wir leben hier'},
+  {name:'Afrika',emoji:'🌍',animals:['Löwe','Elefant'],landmarks:'Pyramiden',fact:'Heißester Kontinent'},
+  {name:'Asien',emoji:'🌏',animals:['Tiger','Panda'],landmarks:'Chinesische Mauer',fact:'Größter Kontinent'},
+  {name:'Nordamerika',emoji:'🌎',animals:['Bison','Grizzly'],landmarks:'Freiheitsstatue',fact:'USA und Kanada'},
+  {name:'Südamerika',emoji:'🌎',animals:['Jaguar','Lama'],landmarks:'Amazonas',fact:'Regenwald'},
+  {name:'Australien',emoji:'🦘',animals:['Känguru','Koala'],landmarks:'Ayers Rock',fact:'Inselkontinent'},
+  {name:'Antarktis',emoji:'🐧',animals:['Pinguin','Robbe'],landmarks:'Eis',fact:'Kältester Ort'}
+];
+
+const COUNTRIES = {
+  europe: [
+    {name:'Deutschland',emoji:'🇩🇪',capital:'Berlin',language:'Deutsch',famous:'Brandenburger Tor'},
+    {name:'Frankreich',emoji:'🇫🇷',capital:'Paris',language:'Französisch',famous:'Eiffelturm'},
+    {name:'Italien',emoji:'🇮🇹',capital:'Rom',language:'Italienisch',famous:'Kolosseum'},
+    {name:'Spanien',emoji:'🇪🇸',capital:'Madrid',language:'Spanisch',famous:'Sagrada Familia'},
+    {name:'England',emoji:'🇬🇧',capital:'London',language:'Englisch',famous:'Big Ben'},
+    {name:'Österreich',emoji:'🇦🇹',capital:'Wien',language:'Deutsch',famous:'Alpen'},
+    {name:'Schweiz',emoji:'🇨🇭',capital:'Bern',language:'Deutsch',famous:'Matterhorn'},
+    {name:'Niederlande',emoji:'🇳🇱',capital:'Amsterdam',language:'Niederländisch',famous:'Windmühlen'},
+    {name:'Polen',emoji:'🇵🇱',capital:'Warschau',language:'Polnisch',famous:'Krakau'},
+    {name:'Griechenland',emoji:'🇬🇷',capital:'Athen',language:'Griechisch',famous:'Akropolis'}
+  ],
+  world: [
+    {name:'USA',emoji:'🇺🇸',capital:'Washington',language:'Englisch',famous:'Freiheitsstatue'},
+    {name:'China',emoji:'🇨🇳',capital:'Peking',language:'Chinesisch',famous:'Chinesische Mauer'},
+    {name:'Japan',emoji:'🇯🇵',capital:'Tokio',language:'Japanisch',famous:'Fuji'},
+    {name:'Brasilien',emoji:'🇧🇷',capital:'Brasília',language:'Portugiesisch',famous:'Amazonas'},
+    {name:'Australien',emoji:'🇦🇺',capital:'Canberra',language:'Englisch',famous:'Sydney Opera'},
+    {name:'Ägypten',emoji:'🇪🇬',capital:'Kairo',language:'Arabisch',famous:'Pyramiden'},
+    {name:'Indien',emoji:'🇮🇳',capital:'Neu-Delhi',language:'Hindi',famous:'Taj Mahal'},
+    {name:'Russland',emoji:'🇷🇺',capital:'Moskau',language:'Russisch',famous:'Kreml'}
+  ]
+};
+
+const LANDMARKS = [
+  {name:'Eiffelturm',emoji:'🗼',country:'Frankreich',city:'Paris'},
+  {name:'Freiheitsstatue',emoji:'🗽',country:'USA',city:'New York'},
+  {name:'Pyramiden',emoji:'🔺',country:'Ägypten',city:'Gizeh'},
+  {name:'Chinesische Mauer',emoji:'🧱',country:'China',city:'-'},
+  {name:'Kolosseum',emoji:'🏛️',country:'Italien',city:'Rom'},
+  {name:'Big Ben',emoji:'🕐',country:'England',city:'London'},
+  {name:'Brandenburger Tor',emoji:'🏛️',country:'Deutschland',city:'Berlin'},
+  {name:'Taj Mahal',emoji:'🕌',country:'Indien',city:'Agra'}
+];
+
+const RIVERS = [
+  {name:'Rhein',emoji:'🌊',country:'Deutschland',length:'1233 km',fact:'Wichtigste Wasserstraße'},
+  {name:'Donau',emoji:'🌊',country:'Europa',length:'2857 km',fact:'Zweitlängster Fluss Europas'},
+  {name:'Elbe',emoji:'🌊',country:'Deutschland',length:'1094 km',fact:'Fließt durch Hamburg'},
+  {name:'Nil',emoji:'🌊',country:'Afrika',length:'6650 km',fact:'Längster Fluss der Welt'},
+  {name:'Amazonas',emoji:'🌊',country:'Südamerika',length:'6400 km',fact:'Wasserreichster Fluss'}
+];
+
+const MOUNTAINS = [
+  {name:'Zugspitze',emoji:'🏔️',country:'Deutschland',height:'2962 m',fact:'Höchster Berg Deutschlands'},
+  {name:'Matterhorn',emoji:'🏔️',country:'Schweiz',height:'4478 m',fact:'Berühmte Pyramidenform'},
+  {name:'Mont Blanc',emoji:'🏔️',country:'Frankreich',height:'4807 m',fact:'Höchster Berg Europas'},
+  {name:'Mount Everest',emoji:'🏔️',country:'Nepal',height:'8849 m',fact:'Höchster Berg der Welt'}
+];
+
+// WISSENSCHAFT
+const MATERIALS = [
+  {name:'Holz',emoji:'🪵',source:'Bäume',props:'Brennbar, schwimmt',uses:'Möbel, Papier'},
+  {name:'Metall',emoji:'🔩',source:'Erde',props:'Hart, leitet Strom',uses:'Autos, Werkzeug'},
+  {name:'Glas',emoji:'🪟',source:'Sand',props:'Durchsichtig, zerbrechlich',uses:'Fenster, Flaschen'},
+  {name:'Plastik',emoji:'🧴',source:'Erdöl',props:'Leicht, wasserfest',uses:'Spielzeug, Verpackung'},
+  {name:'Papier',emoji:'📄',source:'Holz',props:'Leicht, brennbar',uses:'Bücher, Hefte'},
+  {name:'Stoff',emoji:'🧵',source:'Baumwolle',props:'Weich, waschbar',uses:'Kleidung'},
+  {name:'Stein',emoji:'🪨',source:'Erde',props:'Hart, schwer',uses:'Häuser, Straßen'},
+  {name:'Gummi',emoji:'🎈',source:'Kautschuk',props:'Elastisch',uses:'Reifen, Bälle'}
+];
+
+const STATES_OF_MATTER = [
+  {name:'Fest',emoji:'🧊',example:'Eis',particles:'Eng zusammen',shape:'Behält Form'},
+  {name:'Flüssig',emoji:'💧',example:'Wasser',particles:'Bewegen sich',shape:'Nimmt Gefäßform'},
+  {name:'Gasförmig',emoji:'💨',example:'Wasserdampf',particles:'Fliegen herum',shape:'Verteilt sich'}
+];
+
+const ENERGY = [
+  {name:'Sonne',emoji:'☀️',type:'Erneuerbar',use:'Solaranlagen',fact:'Unendlich'},
+  {name:'Wind',emoji:'💨',type:'Erneuerbar',use:'Windräder',fact:'Sauber'},
+  {name:'Wasser',emoji:'💧',type:'Erneuerbar',use:'Wasserkraftwerke',fact:'Flüsse und Staudämme'},
+  {name:'Strom',emoji:'⚡',type:'Sekundär',use:'Geräte betreiben',fact:'Kommt aus der Steckdose'},
+  {name:'Feuer',emoji:'🔥',type:'Wärme',use:'Heizen, Kochen',fact:'Braucht Sauerstoff'}
+];
+
+const PLANETS = [
+  {name:'Merkur',emoji:'☿️',position:1,size:'Klein',fact:'Sonnennächster Planet'},
+  {name:'Venus',emoji:'♀️',position:2,size:'Mittel',fact:'Heißester Planet'},
+  {name:'Erde',emoji:'🌍',position:3,size:'Mittel',fact:'Unser Zuhause'},
+  {name:'Mars',emoji:'♂️',position:4,size:'Klein',fact:'Roter Planet'},
+  {name:'Jupiter',emoji:'♃',position:5,size:'Riesig',fact:'Größter Planet'},
+  {name:'Saturn',emoji:'🪐',position:6,size:'Groß',fact:'Hat Ringe'},
+  {name:'Uranus',emoji:'⛢',position:7,size:'Groß',fact:'Liegt auf der Seite'},
+  {name:'Neptun',emoji:'♆',position:8,size:'Groß',fact:'Blauer Planet'}
+];
+
+const INVENTIONS = [
+  {name:'Rad',emoji:'☸️',inventor:'Unbekannt',year:'ca. 3500 v.Chr.',use:'Transport'},
+  {name:'Buchdruck',emoji:'📖',inventor:'Gutenberg',year:'1450',use:'Bücher drucken'},
+  {name:'Telefon',emoji:'📞',inventor:'Bell',year:'1876',use:'Sprechen über Distanz'},
+  {name:'Glühbirne',emoji:'💡',inventor:'Edison',year:'1879',use:'Licht'},
+  {name:'Auto',emoji:'🚗',inventor:'Benz',year:'1886',use:'Fahren'},
+  {name:'Flugzeug',emoji:'✈️',inventor:'Wright',year:'1903',use:'Fliegen'},
+  {name:'Computer',emoji:'💻',inventor:'Zuse',year:'1941',use:'Rechnen'},
+  {name:'Internet',emoji:'🌐',inventor:'Berners-Lee',year:'1989',use:'Verbinden'}
+];
+
+// GESELLSCHAFT
+const PROFESSIONS = [
+  {name:'Arzt',emoji:'👨‍⚕️',workplace:'Krankenhaus',task:'Heilt Kranke',tool:'Stethoskop'},
+  {name:'Lehrer',emoji:'👨‍🏫',workplace:'Schule',task:'Unterrichtet',tool:'Tafel'},
+  {name:'Feuerwehrmann',emoji:'👨‍🚒',workplace:'Feuerwache',task:'Löscht Brände',tool:'Schlauch'},
+  {name:'Polizist',emoji:'👮',workplace:'Polizeistation',task:'Schützt Menschen',tool:'Uniform'},
+  {name:'Bäcker',emoji:'👨‍🍳',workplace:'Bäckerei',task:'Backt Brot',tool:'Ofen'},
+  {name:'Bauarbeiter',emoji:'👷',workplace:'Baustelle',task:'Baut Häuser',tool:'Kran'},
+  {name:'Pilot',emoji:'👨‍✈️',workplace:'Flugzeug',task:'Fliegt',tool:'Cockpit'},
+  {name:'Koch',emoji:'👨‍🍳',workplace:'Restaurant',task:'Kocht Essen',tool:'Pfanne'},
+  {name:'Tierarzt',emoji:'👨‍⚕️',workplace:'Tierarztpraxis',task:'Heilt Tiere',tool:'Spritze'},
+  {name:'Gärtner',emoji:'👨‍🌾',workplace:'Garten',task:'Pflegt Pflanzen',tool:'Gießkanne'},
+  {name:'Astronaut',emoji:'👨‍🚀',workplace:'Weltraum',task:'Erforscht All',tool:'Raumanzug'},
+  {name:'Musiker',emoji:'👨‍🎤',workplace:'Bühne',task:'Macht Musik',tool:'Instrument'}
+];
+
+const TRAFFIC = {
+  signs: [
+    {name:'Stopp',emoji:'🛑',meaning:'Anhalten',color:'Rot'},
+    {name:'Vorfahrt',emoji:'⚠️',meaning:'Andere zuerst',color:'Gelb'},
+    {name:'Fußgänger',emoji:'🚶',meaning:'Hier überqueren',color:'Blau'},
+    {name:'Fahrrad',emoji:'🚲',meaning:'Radweg',color:'Blau'},
+    {name:'Ampel Rot',emoji:'🔴',meaning:'Stehen bleiben',color:'Rot'},
+    {name:'Ampel Grün',emoji:'🟢',meaning:'Gehen',color:'Grün'}
+  ],
+  vehicles: [
+    {name:'Auto',emoji:'🚗',wheels:4,fuel:'Benzin'},
+    {name:'Bus',emoji:'🚌',wheels:4,fuel:'Diesel'},
+    {name:'Fahrrad',emoji:'🚲',wheels:2,fuel:'Muskelkraft'},
+    {name:'Zug',emoji:'🚂',wheels:'Viele',fuel:'Strom'},
+    {name:'Flugzeug',emoji:'✈️',wheels:3,fuel:'Kerosin'},
+    {name:'Schiff',emoji:'🚢',wheels:0,fuel:'Diesel'},
+    {name:'Motorrad',emoji:'🏍️',wheels:2,fuel:'Benzin'},
+    {name:'Straßenbahn',emoji:'🚃',wheels:4,fuel:'Strom'}
+  ]
+};
+
+const RECYCLING = [
+  {name:'Papier',emoji:'📄',bin:'Blau',becomes:'Neues Papier'},
+  {name:'Glas',emoji:'🫙',bin:'Grün/Weiß/Braun',becomes:'Neues Glas'},
+  {name:'Plastik',emoji:'🧴',bin:'Gelb',becomes:'Neues Plastik'},
+  {name:'Biomüll',emoji:'🍌',bin:'Braun',becomes:'Kompost'},
+  {name:'Restmüll',emoji:'🗑️',bin:'Schwarz',becomes:'Verbrennung'},
+  {name:'Batterien',emoji:'🔋',bin:'Sammelbox',becomes:'Recycelt'}
+];
+
+const TIME_UNITS = [
+  {name:'Sekunde',emoji:'⏱️',contains:'-',fact:'Sehr kurz'},
+  {name:'Minute',emoji:'⏱️',contains:'60 Sekunden',fact:'Zeit für ein Lied'},
+  {name:'Stunde',emoji:'🕐',contains:'60 Minuten',fact:'Zeit für eine Schulstunde'},
+  {name:'Tag',emoji:'📅',contains:'24 Stunden',fact:'Hell und dunkel'},
+  {name:'Woche',emoji:'📆',contains:'7 Tage',fact:'5 Schultage'},
+  {name:'Monat',emoji:'📆',contains:'~30 Tage',fact:'12 pro Jahr'},
+  {name:'Jahr',emoji:'🗓️',contains:'12 Monate',fact:'365 Tage'}
+];
+
+const MONEY = [
+  {name:'1 Cent',emoji:'🪙',value:0.01,color:'Kupfer'},
+  {name:'2 Cent',emoji:'🪙',value:0.02,color:'Kupfer'},
+  {name:'5 Cent',emoji:'🪙',value:0.05,color:'Kupfer'},
+  {name:'10 Cent',emoji:'🪙',value:0.10,color:'Gold'},
+  {name:'20 Cent',emoji:'🪙',value:0.20,color:'Gold'},
+  {name:'50 Cent',emoji:'🪙',value:0.50,color:'Gold'},
+  {name:'1 Euro',emoji:'🪙',value:1.00,color:'Silber/Gold'},
+  {name:'2 Euro',emoji:'🪙',value:2.00,color:'Gold/Silber'},
+  {name:'5 Euro',emoji:'💶',value:5.00,color:'Grau'},
+  {name:'10 Euro',emoji:'💶',value:10.00,color:'Rot'},
+  {name:'20 Euro',emoji:'💶',value:20.00,color:'Blau'},
+  {name:'50 Euro',emoji:'💶',value:50.00,color:'Orange'}
+];
+
+const HOLIDAYS = [
+  {name:'Neujahr',emoji:'🎆',date:'1. Januar',tradition:'Feuerwerk'},
+  {name:'Karneval',emoji:'🎭',date:'Februar',tradition:'Kostüme'},
+  {name:'Ostern',emoji:'🐰',date:'März/April',tradition:'Eier suchen'},
+  {name:'Muttertag',emoji:'💐',date:'Mai',tradition:'Blumen schenken'},
+  {name:'Halloween',emoji:'🎃',date:'31. Oktober',tradition:'Kostüme'},
+  {name:'St. Martin',emoji:'🏮',date:'11. November',tradition:'Laternen'},
+  {name:'Nikolaus',emoji:'🎅',date:'6. Dezember',tradition:'Stiefel'},
+  {name:'Weihnachten',emoji:'🎄',date:'24. Dezember',tradition:'Geschenke'},
+  {name:'Silvester',emoji:'🎊',date:'31. Dezember',tradition:'Feuerwerk'}
+];
+
+const HISTORY = [
+  {name:'Dinosaurier',emoji:'🦕',when:'Vor 230 Mio. Jahren',fact:'Ausgestorben vor 65 Mio. Jahren'},
+  {name:'Steinzeit',emoji:'🪨',when:'Vor 2,5 Mio. Jahren',fact:'Erste Werkzeuge aus Stein'},
+  {name:'Ägypter',emoji:'🔺',when:'Vor 5000 Jahren',fact:'Bauten Pyramiden'},
+  {name:'Römer',emoji:'🏛️',when:'Vor 2000 Jahren',fact:'Großes Reich'},
+  {name:'Ritter',emoji:'⚔️',when:'Vor 1000 Jahren',fact:'Lebten auf Burgen'},
+  {name:'Entdecker',emoji:'🧭',when:'Vor 500 Jahren',fact:'Entdeckten Amerika'},
+  {name:'Industriezeit',emoji:'🏭',when:'Vor 200 Jahren',fact:'Erste Fabriken'},
+  {name:'Moderne',emoji:'💻',when:'Heute',fact:'Computer und Internet'}
+];
+
+// GENERATORS
+const Gen = {
+  animals(lvl) {
+    const pool = lvl <= 2 ? [...ANIMALS.farm, ...ANIMALS.birds.slice(0,3)] : ALL_ANIMALS;
+    const animal = Utils.pick(pool);
+    const wrong = Utils.pickN(pool.filter(a => a.name !== animal.name), 2).map(a => a.name);
+    return {type:'animals',q:`Welches Tier ist das? ${animal.emoji}`,a:animal.name,options:Utils.shuffle([animal.name,...wrong]),visual:{type:'emoji',emoji:animal.emoji},explain:`<b>${animal.name}</b> ${animal.emoji}<br>Lebensraum: ${animal.habitat}<br>Nahrung: ${animal.food}`,focus:'Tiere erkennen'};
+  },
+
+  animalHabitats(lvl) {
+    const pool = lvl <= 2 ? [...ANIMALS.farm, ...ANIMALS.water.slice(0,3)] : ALL_ANIMALS;
+    const animal = Utils.pick(pool);
+    const habitats = Utils.unique(pool.map(a => a.habitat));
+    const wrong = habitats.filter(h => h !== animal.habitat).slice(0,2);
+    return {type:'animalHabitats',q:`Wo lebt ${animal.emoji} ${animal.name}?`,a:animal.habitat,options:Utils.shuffle([animal.habitat,...wrong]),visual:{type:'emoji',emoji:animal.emoji},explain:`<b>${animal.name}</b> lebt: <b>${animal.habitat}</b>`,focus:'Lebensräume'};
+  },
+
+  animalFood(lvl) {
+    const pool = lvl <= 2 ? ANIMALS.farm : ALL_ANIMALS;
+    const animal = Utils.pick(pool);
+    const foods = Utils.unique(pool.map(a => a.food));
+    const wrong = foods.filter(f => f !== animal.food).slice(0,2);
+    return {type:'animalFood',q:`Was frisst ${animal.emoji} ${animal.name}?`,a:animal.food,options:Utils.shuffle([animal.food,...wrong]),visual:{type:'emoji',emoji:animal.emoji},explain:`<b>${animal.name}</b> frisst: <b>${animal.food}</b>`,focus:'Tiernahrung'};
+  },
+
+  animalBabies(lvl) {
+    const withBabies = ALL_ANIMALS.filter(a => a.baby);
+    const animal = Utils.pick(withBabies);
+    const wrong = Utils.pickN(withBabies.filter(a => a.name !== animal.name), 2).map(a => a.baby);
+    return {type:'animalBabies',q:`Wie heißt das Baby von ${animal.emoji} ${animal.name}?`,a:animal.baby,options:Utils.shuffle([animal.baby,...wrong]),visual:{type:'emoji',emoji:animal.emoji},explain:`Baby von <b>${animal.name}</b>: <b>${animal.baby}</b>`,focus:'Tierkinder'};
+  },
+
+  plants(lvl) {
+    const allPlants = [...PLANTS.flowers, ...PLANTS.vegetables, ...PLANTS.fruits];
+    const plant = Utils.pick(allPlants);
+    const wrong = Utils.pickN(allPlants.filter(p => p.name !== plant.name), 2).map(p => p.name);
+    return {type:'plants',q:`Welche Pflanze ist das? ${plant.emoji}`,a:plant.name,options:Utils.shuffle([plant.name,...wrong]),visual:{type:'emoji',emoji:plant.emoji},explain:`<b>${plant.name}</b> ${plant.emoji}`,focus:'Pflanzen'};
+  },
+
+  trees(lvl) {
+    const tree = Utils.pick(PLANTS.trees);
+    return {type:'trees',q:`Ist die ${tree.name} ein Laub- oder Nadelbaum?`,a:tree.type,options:['Laubbaum','Nadelbaum'],visual:{type:'emoji',emoji:tree.emoji},explain:`Die <b>${tree.name}</b> ist ein <b>${tree.type}</b>.<br>Frucht: ${tree.fruit}`,focus:'Bäume'};
+  },
+
+  seasons(lvl) {
+    const season = Utils.pick(SEASONS);
+    const qType = Utils.rnd(0,2);
+    let q,a,wrong;
+    if(qType===0) {
+      q=`Welche Monate gehören zum ${season.name}?`;a=season.months.join(', ');
+      wrong=SEASONS.filter(s=>s.name!==season.name).map(s=>s.months.join(', '));
+    } else if(qType===1) {
+      q=`Was passiert in der Natur im ${season.name}?`;a=season.nature;
+      wrong=SEASONS.filter(s=>s.name!==season.name).map(s=>s.nature);
+    } else {
+      q=`Wie ist das Wetter typisch im ${season.name}?`;a=season.weather;
+      wrong=SEASONS.filter(s=>s.name!==season.name).map(s=>s.weather);
+    }
+    return {type:'seasons',q,a,options:Utils.shuffle([a,...wrong.slice(0,2)]),visual:{type:'emoji',emoji:season.emoji},explain:`<b>${season.name}</b> ${season.emoji}<br>Monate: ${season.months.join(', ')}<br>Wetter: ${season.weather}<br>Natur: ${season.nature}`,focus:'Jahreszeiten'};
+  },
+
+  weather(lvl) {
+    const w = Utils.pick(WEATHER);
+    const wrong = Utils.pickN(WEATHER.filter(x=>x.name!==w.name),2).map(x=>x.name);
+    return {type:'weather',q:`Welches Wetter zeigt ${w.emoji}?`,a:w.name,options:Utils.shuffle([w.name,...wrong]),visual:{type:'emoji',emoji:w.emoji},explain:`<b>${w.name}</b> ${w.emoji}<br>${w.desc}<br>Temperatur: ${w.temp}`,focus:'Wetter'};
+  },
+
+  bodyParts(lvl) {
+    const part = Utils.pick(BODY_PARTS);
+    const wrong = Utils.pickN(BODY_PARTS.filter(p=>p.name!==part.name),2).map(p=>p.fn);
+    return {type:'bodyParts',q:`Was macht ${part.emoji} ${part.name}?`,a:part.fn,options:Utils.shuffle([part.fn,...wrong]),visual:{type:'emoji',emoji:part.emoji},explain:`<b>${part.name}</b> ${part.emoji}<br>Funktion: ${part.fn}<br>Ort: ${part.location}`,focus:'Körperteile'};
+  },
+
+  senses(lvl) {
+    const sense = Utils.pick(SENSES);
+    const qType = Utils.rnd(0,1);
+    let q,a,wrong;
+    if(qType===0) {
+      q=`Mit welchem Organ kann man ${sense.name.toLowerCase()}?`;a=sense.organ;
+      wrong=Utils.pickN(SENSES.filter(s=>s.name!==sense.name),2).map(s=>s.organ);
+    } else {
+      q=`Was nimmt man mit ${sense.organ} wahr?`;a=sense.perceives;
+      wrong=Utils.pickN(SENSES.filter(s=>s.name!==sense.name),2).map(s=>s.perceives);
+    }
+    return {type:'senses',q,a,options:Utils.shuffle([a,...wrong]),visual:{type:'emoji',emoji:sense.emoji},explain:`<b>${sense.name}</b> ${sense.emoji}<br>Organ: ${sense.organ}<br>Wahrnehmen: ${sense.perceives}`,focus:'Sinne'};
+  },
+
+  organs(lvl) {
+    const organs = BODY_PARTS.filter(p=>['Herz','Lunge','Magen','Gehirn'].includes(p.name));
+    const organ = Utils.pick(organs);
+    const wrong = Utils.pickN(organs.filter(o=>o.name!==organ.name),2).map(o=>o.fn);
+    return {type:'organs',q:`Was macht das ${organ.name}?`,a:organ.fn,options:Utils.shuffle([organ.fn,...wrong]),visual:{type:'emoji',emoji:organ.emoji},explain:`<b>${organ.name}</b> ${organ.emoji}<br>Funktion: ${organ.fn}`,focus:'Organe'};
+  },
+
+  nutrition(lvl) {
+    const group = Utils.pick(NUTRITION.groups);
+    const wrong = Utils.pickN(NUTRITION.groups.filter(g=>g.name!==group.name),2).map(g=>g.benefit);
+    return {type:'nutrition',q:`Was gibt uns ${group.emoji} ${group.name}?`,a:group.benefit,options:Utils.shuffle([group.benefit,...wrong]),visual:{type:'emoji',emoji:group.emoji},explain:`<b>${group.name}</b> ${group.emoji}<br>Nutzen: ${group.benefit}<br>Beispiele: ${group.examples.join(', ')}`,focus:'Ernährung'};
+  },
+
+  hygiene(lvl) {
+    const rules = [
+      {rule:'Hände waschen',when:'Nach dem Toilettengang',emoji:'🧼'},
+      {rule:'Zähne putzen',when:'Morgens und abends',emoji:'🪥'},
+      {rule:'Duschen',when:'Regelmäßig',emoji:'🚿'},
+      {rule:'Nägel schneiden',when:'Wenn sie lang sind',emoji:'💅'},
+      {rule:'Haare kämmen',when:'Täglich',emoji:'💇'}
+    ];
+    const rule = Utils.pick(rules);
+    const wrong = Utils.pickN(rules.filter(r=>r.rule!==rule.rule),2).map(r=>r.when);
+    return {type:'hygiene',q:`Wann sollte man ${rule.rule}?`,a:rule.when,options:Utils.shuffle([rule.when,...wrong]),visual:{type:'emoji',emoji:rule.emoji},explain:`<b>${rule.rule}</b> ${rule.emoji}<br>Wann: ${rule.when}`,focus:'Hygiene'};
+  },
+
+  continents(lvl) {
+    const cont = Utils.pick(CONTINENTS);
+    const qType = Utils.rnd(0,1);
+    let q,a,wrong;
+    if(qType===0) {
+      q=`Welche Tiere leben in ${cont.name}?`;a=cont.animals.join(', ');
+      wrong=Utils.pickN(CONTINENTS.filter(c=>c.name!==cont.name),2).map(c=>c.animals.join(', '));
+    } else {
+      q=`Was ist besonders an ${cont.name}?`;a=cont.fact;
+      wrong=Utils.pickN(CONTINENTS.filter(c=>c.name!==cont.name),2).map(c=>c.fact);
+    }
+    return {type:'continents',q,a,options:Utils.shuffle([a,...wrong]),visual:{type:'emoji',emoji:cont.emoji},explain:`<b>${cont.name}</b> ${cont.emoji}<br>Tiere: ${cont.animals.join(', ')}<br>Sehenswürdigkeit: ${cont.landmarks}<br>Fakt: ${cont.fact}`,focus:'Kontinente'};
+  },
+
+  countries(lvl) {
+    const pool = lvl <= 2 ? COUNTRIES.europe.slice(0,5) : [...COUNTRIES.europe,...COUNTRIES.world];
+    const country = Utils.pick(pool);
+    const wrong = Utils.pickN(pool.filter(c=>c.name!==country.name),2).map(c=>c.name);
+    return {type:'countries',q:`Welches Land hat diese Flagge? ${country.emoji}`,a:country.name,options:Utils.shuffle([country.name,...wrong]),visual:{type:'emoji',emoji:country.emoji},explain:`<b>${country.name}</b> ${country.emoji}<br>Hauptstadt: ${country.capital}<br>Sprache: ${country.language}<br>Bekannt für: ${country.famous}`,focus:'Länder'};
+  },
+
+  capitals(lvl) {
+    const pool = lvl <= 2 ? COUNTRIES.europe.slice(0,5) : [...COUNTRIES.europe,...COUNTRIES.world];
+    const country = Utils.pick(pool);
+    const wrong = Utils.pickN(pool.filter(c=>c.name!==country.name),2).map(c=>c.capital);
+    return {type:'capitals',q:`Was ist die Hauptstadt von ${country.name}?`,a:country.capital,options:Utils.shuffle([country.capital,...wrong]),visual:{type:'emoji',emoji:country.emoji},explain:`Die Hauptstadt von <b>${country.name}</b> ist <b>${country.capital}</b>.`,focus:'Hauptstädte'};
+  },
+
+  landmarks(lvl) {
+    const lm = Utils.pick(LANDMARKS);
+    const wrong = Utils.pickN(LANDMARKS.filter(l=>l.name!==lm.name),2).map(l=>l.country);
+    return {type:'landmarks',q:`In welchem Land steht ${lm.name}?`,a:lm.country,options:Utils.shuffle([lm.country,...wrong]),visual:{type:'emoji',emoji:lm.emoji},explain:`<b>${lm.name}</b> ${lm.emoji} steht in <b>${lm.country}</b>${lm.city!=='-'?', '+lm.city:''}.`,focus:'Sehenswürdigkeiten'};
+  },
+
+  rivers(lvl) {
+    const river = Utils.pick(RIVERS);
+    const wrong = Utils.pickN(RIVERS.filter(r=>r.name!==river.name),2).map(r=>r.name);
+    return {type:'rivers',q:`Welcher Fluss ist ${river.length} lang?`,a:river.name,options:Utils.shuffle([river.name,...wrong]),visual:{type:'emoji',emoji:river.emoji},explain:`<b>${river.name}</b> ${river.emoji}<br>Länge: ${river.length}<br>Wo: ${river.country}<br>Fakt: ${river.fact}`,focus:'Flüsse'};
+  },
+
+  mountains(lvl) {
+    const mt = Utils.pick(MOUNTAINS);
+    const wrong = Utils.pickN(MOUNTAINS.filter(m=>m.name!==mt.name),2).map(m=>m.name);
+    return {type:'mountains',q:`Welcher Berg ist ${mt.height} hoch?`,a:mt.name,options:Utils.shuffle([mt.name,...wrong]),visual:{type:'emoji',emoji:mt.emoji},explain:`<b>${mt.name}</b> ${mt.emoji}<br>Höhe: ${mt.height}<br>Land: ${mt.country}<br>Fakt: ${mt.fact}`,focus:'Berge'};
+  },
+
+  materials(lvl) {
+    const mat = Utils.pick(MATERIALS);
+    const qType = Utils.rnd(0,1);
+    let q,a,wrong;
+    if(qType===0) {
+      q=`Woraus wird ${mat.name} gemacht?`;a=mat.source;
+      wrong=Utils.pickN(MATERIALS.filter(m=>m.name!==mat.name),2).map(m=>m.source);
+    } else {
+      q=`Wofür verwendet man ${mat.name}?`;a=mat.uses;
+      wrong=Utils.pickN(MATERIALS.filter(m=>m.name!==mat.name),2).map(m=>m.uses);
+    }
+    return {type:'materials',q,a,options:Utils.shuffle([a,...wrong]),visual:{type:'emoji',emoji:mat.emoji},explain:`<b>${mat.name}</b> ${mat.emoji}<br>Quelle: ${mat.source}<br>Eigenschaften: ${mat.props}<br>Verwendung: ${mat.uses}`,focus:'Materialien'};
+  },
+
+  statesOfMatter(lvl) {
+    const st = Utils.pick(STATES_OF_MATTER);
+    const wrong = STATES_OF_MATTER.filter(s=>s.name!==st.name).map(s=>s.name);
+    return {type:'statesOfMatter',q:`Welchen Aggregatzustand hat ${st.example}?`,a:st.name,options:Utils.shuffle([st.name,...wrong]),visual:{type:'emoji',emoji:st.emoji},explain:`<b>${st.example}</b> ist <b>${st.name.toLowerCase()}</b>.<br>Teilchen: ${st.particles}<br>Form: ${st.shape}`,focus:'Aggregatzustände'};
+  },
+
+  energy(lvl) {
+    const e = Utils.pick(ENERGY);
+    const wrong = Utils.pickN(ENERGY.filter(x=>x.name!==e.name),2).map(x=>x.use);
+    return {type:'energy',q:`Wofür nutzt man ${e.emoji} ${e.name}?`,a:e.use,options:Utils.shuffle([e.use,...wrong]),visual:{type:'emoji',emoji:e.emoji},explain:`<b>${e.name}</b> ${e.emoji}<br>Typ: ${e.type}<br>Nutzung: ${e.use}<br>Fakt: ${e.fact}`,focus:'Energie'};
+  },
+
+  planets(lvl) {
+    const planet = Utils.pick(PLANETS);
+    const qType = Utils.rnd(0,1);
+    let q,a,wrong;
+    if(qType===0) {
+      q=`An welcher Position ist ${planet.name}?`;a=planet.position+'. Planet';
+      wrong=Utils.pickN(PLANETS.filter(p=>p.name!==planet.name),2).map(p=>p.position+'. Planet');
+    } else {
+      q=`Was ist besonders am ${planet.name}?`;a=planet.fact;
+      wrong=Utils.pickN(PLANETS.filter(p=>p.name!==planet.name),2).map(p=>p.fact);
+    }
+    return {type:'planets',q,a,options:Utils.shuffle([a,...wrong]),visual:{type:'emoji',emoji:planet.emoji},explain:`<b>${planet.name}</b> ${planet.emoji}<br>Position: ${planet.position}. Planet<br>Größe: ${planet.size}<br>Fakt: ${planet.fact}`,focus:'Planeten'};
+  },
+
+  inventions(lvl) {
+    const inv = Utils.pick(INVENTIONS);
+    const qType = Utils.rnd(0,1);
+    let q,a,wrong;
+    if(qType===0) {
+      q=`Wer hat das ${inv.name} erfunden?`;a=inv.inventor;
+      wrong=Utils.pickN(INVENTIONS.filter(i=>i.name!==inv.name),2).map(i=>i.inventor);
+    } else {
+      q=`Wofür braucht man ${inv.emoji} ${inv.name}?`;a=inv.use;
+      wrong=Utils.pickN(INVENTIONS.filter(i=>i.name!==inv.name),2).map(i=>i.use);
+    }
+    return {type:'inventions',q,a,options:Utils.shuffle([a,...wrong]),visual:{type:'emoji',emoji:inv.emoji},explain:`<b>${inv.name}</b> ${inv.emoji}<br>Erfinder: ${inv.inventor}<br>Jahr: ${inv.year}<br>Nutzen: ${inv.use}`,focus:'Erfindungen'};
+  },
+
+  professions(lvl) {
+    const prof = Utils.pick(PROFESSIONS);
+    const qType = Utils.rnd(0,1);
+    let q,a,wrong;
+    if(qType===0) {
+      q=`Wo arbeitet ein ${prof.name}?`;a=prof.workplace;
+      wrong=Utils.pickN(PROFESSIONS.filter(p=>p.name!==prof.name),2).map(p=>p.workplace);
+    } else {
+      q=`Was macht ein ${prof.name}?`;a=prof.task;
+      wrong=Utils.pickN(PROFESSIONS.filter(p=>p.name!==prof.name),2).map(p=>p.task);
+    }
+    return {type:'professions',q,a,options:Utils.shuffle([a,...wrong]),visual:{type:'emoji',emoji:prof.emoji},explain:`<b>${prof.name}</b> ${prof.emoji}<br>Arbeitsort: ${prof.workplace}<br>Aufgabe: ${prof.task}<br>Werkzeug: ${prof.tool}`,focus:'Berufe'};
+  },
+
+  traffic(lvl) {
+    const qType = Utils.rnd(0,1);
+    if(qType===0) {
+      const sign = Utils.pick(TRAFFIC.signs);
+      const wrong = Utils.pickN(TRAFFIC.signs.filter(s=>s.name!==sign.name),2).map(s=>s.meaning);
+      return {type:'traffic',q:`Was bedeutet ${sign.emoji} ${sign.name}?`,a:sign.meaning,options:Utils.shuffle([sign.meaning,...wrong]),visual:{type:'emoji',emoji:sign.emoji},explain:`<b>${sign.name}</b> ${sign.emoji}<br>Bedeutung: ${sign.meaning}<br>Farbe: ${sign.color}`,focus:'Verkehr'};
+    } else {
+      const vehicle = Utils.pick(TRAFFIC.vehicles);
+      const wrong = Utils.pickN(TRAFFIC.vehicles.filter(v=>v.name!==vehicle.name),2).map(v=>v.name);
+      return {type:'traffic',q:`Welches Fahrzeug ist das? ${vehicle.emoji}`,a:vehicle.name,options:Utils.shuffle([vehicle.name,...wrong]),visual:{type:'emoji',emoji:vehicle.emoji},explain:`<b>${vehicle.name}</b> ${vehicle.emoji}<br>Räder: ${vehicle.wheels}<br>Antrieb: ${vehicle.fuel}`,focus:'Verkehr'};
+    }
+  },
+
+  timeUnits(lvl) {
+    const unit = Utils.pick(TIME_UNITS.filter(u=>u.contains!=='-'));
+    const wrong = Utils.pickN(TIME_UNITS.filter(u=>u.name!==unit.name&&u.contains!=='-'),2).map(u=>u.contains);
+    return {type:'timeUnits',q:`Wie viel ist eine ${unit.name}?`,a:unit.contains,options:Utils.shuffle([unit.contains,...wrong]),visual:{type:'emoji',emoji:unit.emoji},explain:`<b>1 ${unit.name}</b> ${unit.emoji} = <b>${unit.contains}</b><br>Fakt: ${unit.fact}`,focus:'Zeit'};
+  },
+
+  money(lvl) {
+    const coins = MONEY.filter(m=>m.value<=2);
+    const notes = MONEY.filter(m=>m.value>=5);
+    const pool = lvl <= 2 ? coins : [...coins,...notes];
+    const m = Utils.pick(pool);
+    const wrong = Utils.pickN(pool.filter(x=>x.name!==m.name),2).map(x=>x.name);
+    return {type:'money',q:`Welchen Wert hat diese Münze/Schein?\n\n${m.color}`,a:m.name,options:Utils.shuffle([m.name,...wrong]),visual:{type:'emoji',emoji:m.emoji},explain:`<b>${m.name}</b> ${m.emoji}<br>Wert: ${m.value.toFixed(2)} €<br>Farbe: ${m.color}`,focus:'Geld'};
+  },
+
+  recycling(lvl) {
+    const item = Utils.pick(RECYCLING);
+    const wrong = Utils.pickN(RECYCLING.filter(r=>r.name!==item.name),2).map(r=>r.bin);
+    return {type:'recycling',q:`In welche Tonne kommt ${item.emoji} ${item.name}?`,a:item.bin,options:Utils.shuffle([item.bin,...wrong]),visual:{type:'emoji',emoji:item.emoji},explain:`<b>${item.name}</b> ${item.emoji} kommt in die <b>${item.bin}e Tonne</b>.<br>Daraus wird: ${item.becomes}`,focus:'Umweltschutz'};
+  },
+
+  months(lvl) {
+    const month = Utils.pick(MONTHS);
+    const qType = Utils.rnd(0,2);
+    let q,a,wrong;
+    if(qType===0) {
+      q=`In welcher Jahreszeit ist ${month.name}?`;a=month.season;
+      wrong=SEASONS.filter(s=>s.name!==month.season).map(s=>s.name);
+    } else if(qType===1) {
+      q=`Wie viele Tage hat ${month.name}?`;a=month.days+' Tage';
+      wrong=['28 Tage','30 Tage','31 Tage'].filter(d=>d!==month.days+' Tage');
+    } else {
+      q=`Welcher Feiertag ist im ${month.name}?`;a=month.holiday;
+      wrong=Utils.pickN(MONTHS.filter(m=>m.name!==month.name),2).map(m=>m.holiday);
+    }
+    return {type:'months',q,a,options:Utils.shuffle([a,...wrong]),visual:{type:'emoji',emoji:month.emoji},explain:`<b>${month.name}</b> ${month.emoji}<br>Jahreszeit: ${month.season}<br>Tage: ${month.days}<br>Feiertag: ${month.holiday}`,focus:'Monate'};
+  },
+
+  weekdays(lvl) {
+    const day = Utils.pick(WEEKDAYS);
+    const qType = Utils.rnd(0,1);
+    let q,a,wrong;
+    if(qType===0) {
+      q=`Der wievielte Tag der Woche ist ${day.name}?`;a=day.position+'. Tag';
+      wrong=WEEKDAYS.filter(d=>d.name!==day.name).slice(0,2).map(d=>d.position+'. Tag');
+    } else {
+      q=`Ist ${day.name} ein Wochentag oder Wochenende?`;a=day.type;
+      wrong=[day.type==='Wochentag'?'Wochenende':'Wochentag'];
+    }
+    return {type:'weekdays',q,a,options:Utils.shuffle([a,...wrong]),visual:{type:'emoji',emoji:day.emoji},explain:`<b>${day.name}</b> ist der <b>${day.position}. Tag</b> der Woche und ein <b>${day.type}</b>.`,focus:'Wochentage'};
+  },
+
+  holidays(lvl) {
+    const holiday = Utils.pick(HOLIDAYS);
+    const qType = Utils.rnd(0,1);
+    let q,a,wrong;
+    if(qType===0) {
+      q=`Wann ist ${holiday.name}?`;a=holiday.date;
+      wrong=Utils.pickN(HOLIDAYS.filter(h=>h.name!==holiday.name),2).map(h=>h.date);
+    } else {
+      q=`Was macht man an ${holiday.name}?`;a=holiday.tradition;
+      wrong=Utils.pickN(HOLIDAYS.filter(h=>h.name!==holiday.name),2).map(h=>h.tradition);
+    }
+    return {type:'holidays',q,a,options:Utils.shuffle([a,...wrong]),visual:{type:'emoji',emoji:holiday.emoji},explain:`<b>${holiday.name}</b> ${holiday.emoji}<br>Datum: ${holiday.date}<br>Tradition: ${holiday.tradition}`,focus:'Feiertage'};
+  },
+
+  history(lvl) {
+    const era = Utils.pick(HISTORY.slice(0,lvl<=2?4:8));
+    const wrong = Utils.pickN(HISTORY.filter(h=>h.name!==era.name),2).map(h=>h.name);
+    return {type:'history',q:`Welche Zeit war das?\n\n"${era.fact}"`,a:era.name,options:Utils.shuffle([era.name,...wrong]),visual:{type:'emoji',emoji:era.emoji},explain:`<b>${era.name}</b> ${era.emoji}<br>Wann: ${era.when}<br>Fakt: ${era.fact}`,focus:'Geschichte'};
+  }
+};
+
+// MASTER GENERATOR
+const MasterGen = {
+  types: Object.keys(Gen),
+  generate(type, lvl) { return Gen[type](lvl); },
+  random(lvl) {
+    let types;
+    if(lvl === 1) {
+      types = ['animals','animalBabies','plants','seasons','weather','bodyParts','senses','professions','weekdays','months'];
+    } else if(lvl === 2) {
+      types = ['animals','animalHabitats','animalFood','animalBabies','plants','trees','seasons','weather','bodyParts','senses','nutrition','continents','countries','professions','traffic','weekdays','months','holidays'];
+    } else if(lvl === 3) {
+      types = ['animals','animalHabitats','animalFood','plants','trees','seasons','weather','bodyParts','senses','organs','nutrition','continents','countries','capitals','landmarks','materials','statesOfMatter','energy','professions','traffic','timeUnits','money','recycling','months','holidays','history'];
+    } else {
+      types = this.types;
+    }
+    return this.generate(Utils.pick(types), lvl);
+  }
+};
+
+// UI FUNCTIONS
+const updateStats = () => {
+  $('score').textContent = state.score;
+  $('total').textContent = state.total;
+  $('streak').textContent = state.streak;
+};
+
+const updateHistoryDots = () => {
+  $('history-dots').innerHTML = state.history.slice(-10).map(h =>
+    `<div class="dot ${h.correct ? 'correct' : 'incorrect'}">${h.correct ? '✓' : '✗'}</div>`
+  ).join('');
+};
+
+const showFeedback = (text, type = '') => {
+  const fb = $('feedback');
+  fb.className = 'feedback' + (type ? ' ' + type : '');
+  fb.innerHTML = `<span class="ficon">${type === 'success' ? '✅' : type === 'error' ? '❌' : '🌍'}</span><span>${text}</span>`;
+};
+
+const renderVisual = (visual) => {
+  const container = $('task-visual');
+  if (!visual) { container.innerHTML = ''; return; }
+  
+  if (visual.type === 'emoji') {
+    container.innerHTML = `<div class="emoji-big">${visual.emoji}</div>`;
+  } else if (visual.type === 'emojiRow') {
+    container.innerHTML = `<div class="emoji-row">${visual.emojis.map(e => `<span>${e}</span>`).join('')}</div>`;
+  } else if (visual.type === 'infoCard') {
+    container.innerHTML = `<div class="info-card"><div class="info-emoji">${visual.emoji}</div><div class="info-label">${visual.label}</div></div>`;
+  } else if (visual.type === 'fact') {
+    container.innerHTML = `<div class="fact-box">${visual.text}</div>`;
+  } else {
+    container.innerHTML = '';
+  }
+};
+
+const openModal = id => $(id).classList.add('open');
+const closeModal = id => $(id).classList.remove('open');
+
+const showStatsModal = () => {
+  const acc = state.total > 0 ? Math.round((state.score / state.total) * 100) : 0;
+  $('stats-content').innerHTML = `
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-card-value">${state.total}</div><div class="stat-card-label">Aufgaben</div></div>
+      <div class="stat-card"><div class="stat-card-value">${state.score}</div><div class="stat-card-label">Richtig</div></div>
+      <div class="stat-card"><div class="stat-card-value">${acc}%</div><div class="stat-card-label">Genauigkeit</div></div>
+      <div class="stat-card"><div class="stat-card-value">${state.maxStreak}</div><div class="stat-card-label">Beste Serie</div></div>
+    </div>
+  `;
+  openModal('modal-stats');
+};
+
+const showDBStats = () => {
+  const counts = {
+    'Tiere': ALL_ANIMALS.length,
+    'Pflanzen': PLANTS.trees.length + PLANTS.flowers.length + PLANTS.vegetables.length + PLANTS.fruits.length,
+    'Jahreszeiten': SEASONS.length,
+    'Wetter': WEATHER.length,
+    'Körper': BODY_PARTS.length,
+    'Sinne': SENSES.length,
+    'Kontinente': CONTINENTS.length,
+    'Länder': COUNTRIES.europe.length + COUNTRIES.world.length,
+    'Sehenswürdigkeiten': LANDMARKS.length,
+    'Materialien': MATERIALS.length,
+    'Planeten': PLANETS.length,
+    'Erfindungen': INVENTIONS.length,
+    'Berufe': PROFESSIONS.length,
+    'Verkehr': TRAFFIC.signs.length + TRAFFIC.vehicles.length,
+    'Recycling': RECYCLING.length,
+    'Zeit': TIME_UNITS.length + MONTHS.length + WEEKDAYS.length,
+    'Feiertage': HOLIDAYS.length,
+    'Geschichte': HISTORY.length
+  };
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  let html = '<h4>📊 Welt-Datenbank</h4><div class="db-grid">';
+  for (const [k, v] of Object.entries(counts)) {
+    html += `<div>${k}:</div><div><b>${v}</b></div>`;
+  }
+  html += `</div><div class="db-total">Gesamt: ${total}+ Einträge</div>`;
+  $('db-stats').innerHTML = html;
+};
+
+// TASK RENDERING & ANSWERING
+const render = task => {
+  state.currentTask = task;
+  state.answered = false;
+  $('task-focus').textContent = task.focus;
+  $('task-question').textContent = task.q;
+  $('help-btn').disabled = false;
+  renderVisual(task.visual);
+  showFeedback('Wähle die richtige Antwort!');
+  
+  $('answers').innerHTML = task.options.map(o =>
+    `<button class="answer-btn" data-v="${o}">${o}</button>`
+  ).join('');
+};
+
+const handleAnswer = (btn, val) => {
+  if (state.answered) return;
+  state.answered = true;
+  state.total++;
+  const ok = String(val) === String(state.currentTask.a);
+  
+  if (ok) {
+    state.score++;
+    state.streak++;
+    if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+    btn.classList.add('correct');
+    showFeedback('Richtig! Super gemacht! 🎉', 'success');
+    playCorrect();
+  } else {
+    state.streak = 0;
+    btn.classList.add('incorrect');
+    document.querySelectorAll('.answer-btn').forEach(b => {
+      if (String(b.dataset.v) === String(state.currentTask.a)) b.classList.add('correct');
+    });
+    showFeedback(`Fast! Die Antwort ist: ${state.currentTask.a}`, 'error');
+    playIncorrect();
+  }
+  
+  document.querySelectorAll('.answer-btn').forEach(b => b.disabled = true);
+  state.history.push({ correct: ok });
+  updateStats();
+  updateHistoryDots();
+  saveState();
+};
+
+const newTask = () => {
+  const type = $('task-type').value;
+  try {
+    render(type === 'random' ? MasterGen.random(state.grade) : MasterGen.generate(type, state.grade));
+  } catch (e) {
+    $('task-question').textContent = 'Fehler: ' + e.message;
+    console.error(e);
+  }
+};
+
+// EVENT LISTENERS
+$('grades').onclick = e => {
+  const btn = e.target.closest('.grade-btn');
+  if (!btn) return;
+  state.grade = +btn.dataset.g;
+  document.querySelectorAll('.grade-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  saveState();
+};
+
+$('start-btn').onclick = newTask;
+
+$('help-btn').onclick = () => {
+  if (!state.currentTask) return;
+  $('help-content').innerHTML = `
+    <div class="explain-box">
+      <div class="explain-title">💡 Wissen</div>
+      ${state.currentTask.explain}
+      <div class="explain-result">Antwort: ${state.currentTask.a}</div>
+    </div>
+  `;
+  openModal('modal-help');
+};
+
+$('stats-btn').onclick = showStatsModal;
+$('stats-pill').onclick = showStatsModal;
+$('settings-btn').onclick = () => openModal('modal-settings');
+
+$('toggle-sound').onclick = () => {
+  state.settings.sound = !state.settings.sound;
+  $('toggle-sound').classList.toggle('on');
+  saveState();
+};
+
+$('toggle-keyboard').onclick = () => {
+  state.settings.keyboard = !state.settings.keyboard;
+  $('toggle-keyboard').classList.toggle('on');
+  saveState();
+};
+
+$('reset-stats').onclick = () => {
+  if (!confirm('Wirklich alle Statistiken zurücksetzen?')) return;
+  state.score = 0;
+  state.total = 0;
+  state.streak = 0;
+  state.maxStreak = 0;
+  state.history = [];
+  updateStats();
+  updateHistoryDots();
+  saveState();
+  closeModal('modal-settings');
+};
+
+['help', 'settings', 'stats'].forEach(n => {
+  const okBtn = $(`ok-${n}`);
+  if (okBtn) okBtn.onclick = () => closeModal(`modal-${n}`);
+  $(`modal-${n}`).onclick = e => { if (e.target === $(`modal-${n}`)) closeModal(`modal-${n}`); };
+});
+
+$('answers').onclick = e => {
+  const b = e.target.closest('.answer-btn');
+  if (b && !b.disabled) handleAnswer(b, b.dataset.v);
+};
+
+document.onkeydown = e => {
+  if (!state.settings.keyboard) return;
+  if (e.key === 'Escape') {
+    ['help', 'settings', 'stats'].forEach(n => closeModal(`modal-${n}`));
+    return;
+  }
+  if (document.querySelector('.overlay.open')) return;
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    $('start-btn').click();
+  } else if ('1234'.includes(e.key)) {
+    const btn = document.querySelectorAll('.answer-btn')[+e.key - 1];
+    if (btn && !btn.disabled) btn.click();
+  }
+};
+
+// INIT
+loadState();
+updateStats();
+updateHistoryDots();
+showDBStats();
+console.log('✅ Die Welt entdecken geladen.');
+})();
+</script>
+</body>
+</html>
